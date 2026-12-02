@@ -1,29 +1,39 @@
 import { useEffect, useState } from 'react'
 import { FaWhatsapp, FaInstagram, FaFacebookF, FaPhone, FaEnvelope } from 'react-icons/fa6'
 import { useAuth } from './auth.js'
-import AuthModal from './AuthModal.jsx'
+import AuthPage from './AuthPage.jsx'
 import { company, services, steps, reasons } from './content.js'
 
 const links = [['about', 'About'], ['services', 'Services'], ['process', 'How We Work'], ['why', 'Why Us'], ['contact', 'Contact']]
 const waLink = (msg) => `https://wa.me/${company.whatsapp}?text=${encodeURIComponent(msg)}`
 const hello = waLink(`Hello ${company.name}, I would like to know about your ad services.`)
 
-function Header({ locked, user, onLogin, onLogout }) {
+function useRoute() {
+  const read = () => (location.hash === '#/login' ? 'login' : location.hash === '#/signup' ? 'signup' : 'home')
+  const [route, setRoute] = useState(read)
+  useEffect(() => {
+    const onChange = () => setRoute(read())
+    addEventListener('hashchange', onChange)
+    return () => removeEventListener('hashchange', onChange)
+  }, [])
+  return route
+}
+
+function Header({ locked, user, onLogout, page }) {
   const [open, setOpen] = useState(false)
   return (
     <header className="header">
       <div className="wrap bar">
-        <a href="#home" className="logo" onClick={() => setOpen(false)}>
-          <span className="mark">IM</span>
-          <span>INFY <em>Meta Solutions</em></span>
+        <a href="#/" className="logo" aria-label="INFY Meta Solution – home" onClick={() => { setOpen(false); scrollTo(0, 0) }}>
+          <img src="/logo.png" alt="INFY Meta Solution" width="640" height="125" />
         </a>
-        {!locked && <button className="menu" aria-expanded={open} aria-label="Toggle menu" onClick={() => setOpen(!open)}>{open ? '✕' : '☰'}</button>}
+        {!locked && !page && <button className="menu" aria-expanded={open} aria-label="Toggle menu" onClick={() => setOpen(!open)}>{open ? '✕' : '☰'}</button>}
         <nav className={open ? 'open' : ''}>
-          {!locked && links.map(([id, label]) => <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>{label}</a>)}
+          {!locked && !page && links.map(([id, label]) => <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>{label}</a>)}
         </nav>
         {user
           ? <button type="button" className="btn auth" onClick={onLogout}>Logout</button>
-          : <button type="button" className="btn auth" onClick={onLogin}>Login</button>}
+          : <a className="btn auth" href="#/login">Login</a>}
       </div>
     </header>
   )
@@ -96,30 +106,27 @@ function useReveal(visible) {
 
 export default function App() {
   const auth = useAuth()
-  const [showAuth, setShowAuth] = useState(false)
+  const route = useRoute()
+  const page = route !== 'home' && !auth.user ? route : null
   // Locked until signed in. The site stays open only while no Firebase keys are added.
   const locked = auth.status !== 'off' && !auth.user
-  useReveal(!locked)
+  useReveal(!locked && !page)
+  useEffect(() => { if (auth.user && route !== 'home') location.hash = '#/' }, [auth.user, route])
+  useEffect(() => { scrollTo(0, 0) }, [route])
   return (
     <>
-      <Header locked={locked} user={auth.user} onLogin={() => setShowAuth(true)} onLogout={() => auth.api.logout()} />
-      {showAuth && <AuthModal auth={auth} onClose={() => setShowAuth(false)} />}
+      <Header locked={locked} page={page} user={auth.user} onLogout={() => auth.api.logout()} />
       <main>
+        {page ? <AuthPage mode={page} auth={auth} /> : (
+          <>
         <section id="home" className="hero">
           <div className="wrap">
             <p className="label">Digital Marketing Agency · Chennai</p>
             <h1>Infinite Leads.<br /><span>Infinite Growth.</span></h1>
             <p className="lead">Facebook and Instagram ads for real estate, property and business lead generation.</p>
-            {locked ? (
-              <div className="actions">
-                <button className="btn primary" onClick={() => setShowAuth(true)}>Login / Sign Up to view details</button>
-              </div>
-            ) : (
             <div className="actions">
-              <a className="btn primary" href="#contact">Get Started</a>
-              <a className="btn ghost" href={hello} target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+              <a className="btn primary" href={locked ? '#/login' : '#contact'}>Get Started</a>
             </div>
-            )}
           </div>
         </section>
 
@@ -138,6 +145,8 @@ export default function App() {
           <SocialIcons />
           <p className="location">{company.address}</p>
         </Section>
+          </>
+        )}
           </>
         )}
       </main>

@@ -7,7 +7,7 @@ export const company = {
   whatsapp: '919941399414', // country code + number
   address: 'Redhills, Chennai',
   // Paste your full profile links here, e.g. 'https://www.instagram.com/yourusername'
-  instagram: '',
+  instagram: 'https://www.instagram.com/infymetasolution/',
   facebook: 'https://www.facebook.com/profile.php?id=61597075591180',
 }
 

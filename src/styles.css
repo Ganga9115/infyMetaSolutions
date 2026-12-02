@@ -101,10 +101,24 @@ a:focus-visible,button:focus-visible{outline-color:var(--goldtext)}
 .glass label{display:grid;gap:4px;font-weight:600;font-size:.92rem}
 .glass input{width:100%;padding:12px;border:1px solid #b9b29b;border-radius:10px;font:inherit}
 .glass input:focus{outline:2px solid #85660c}
+
+/* logo, compact footer, login and signup pages */
+.header{background:#000;border-bottom:1px solid var(--gold)}
+.logo img{display:block;height:46px;width:auto}
+.bar{min-height:62px}
+footer{padding:12px 0;font-size:.82rem}
+footer p{margin:0}
+.authpage{min-height:calc(100vh - 110px);display:grid;place-items:center;padding:48px 0;background:radial-gradient(circle at 20% 25%,#d4af3766,transparent 40%),radial-gradient(circle at 80% 75%,#262a3238,transparent 45%),#fff}
+.glass{margin:auto}
+.authtitle{font-size:1.7rem;margin:0 0 6px;color:var(--tech)}
+.authsub{font-size:.9rem;color:var(--muted);margin-bottom:16px}
+a.textbtn{display:inline-block}
+.authpage .glass p{margin-top:10px}
 @media(max-width:900px){.grid,.grid.four,#why .grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:720px){
 .menu{display:block;margin-left:12px}
 .auth{margin-left:auto;padding:6px 14px}
+.logo img{height:36px}
 .bar nav{order:1;margin-left:0}
 nav{display:none;width:100%;flex-direction:column;gap:0;padding-bottom:10px}
 nav.open{display:flex}

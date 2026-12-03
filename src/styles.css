@@ -126,3 +126,56 @@ nav a{padding:10px 0}
 .grid,.grid.four,#why .grid{grid-template-columns:1fr}
 section{padding:52px 0}.hero{padding:70px 0}
 }
+
+/* mobile and tablet: header with a menu button, comfortable tap sizes */
+@media(max-width:900px){
+.bar{padding-top:4px;padding-bottom:4px}
+.auth{order:1;margin-left:auto;padding:9px 18px}
+.menu{display:block;order:2;margin-left:10px;padding:6px 12px;min-height:44px;min-width:44px;line-height:1}
+.bar nav{order:3;margin-left:0;display:none;width:100%;flex-direction:column;gap:0;padding-bottom:10px}
+.bar nav.open{display:flex}
+.bar nav a{padding:12px 0}
+.socials{gap:24px 22px}
+}
+@media(max-width:720px){.logo img{height:36px}}
+.authpage{min-height:calc(100svh - 110px)}
+html{-webkit-text-size-adjust:100%}
+.glass input{font-size:16px}
+@media(max-width:420px){
+.wrap{padding:0 14px}
+.logo img{height:30px}
+.auth{padding:8px 14px;font-size:.9rem}
+.menu{margin-left:6px}
+}
+
+/* animations that also work on phones and tablets (no mouse needed) */
+@keyframes pop{from{opacity:0;transform:translateY(26px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes drop{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes shine{0%{left:-75%}55%,100%{left:130%}}
+@keyframes ring{0%{box-shadow:0 0 0 0 #d4af3799}100%{box-shadow:0 0 0 14px #d4af3700}}
+.header{animation:drop .6s ease both}
+.reveal.shown .card,.reveal.shown .socials li{animation:pop .6s ease backwards}
+.reveal.shown .card:nth-child(2),.reveal.shown .socials li:nth-child(2){animation-delay:.1s}
+.reveal.shown .card:nth-child(3),.reveal.shown .socials li:nth-child(3){animation-delay:.2s}
+.reveal.shown .card:nth-child(4),.reveal.shown .socials li:nth-child(4){animation-delay:.3s}
+.reveal.shown .card:nth-child(5),.reveal.shown .socials li:nth-child(5){animation-delay:.4s}
+.reveal.shown .card:nth-child(6){animation-delay:.5s}
+@media(hover:none),(max-width:900px){
+.bar nav.open{animation:drop .3s ease both}
+.btn::after{animation:shine 3.6s ease-in-out 1.4s infinite}
+.hero .btn.primary{animation:ring 2.2s ease-out 1.2s infinite}
+.circle{animation:float 3.2s ease-in-out infinite}
+.socials li:nth-child(2) .circle{animation-delay:.4s}
+.socials li:nth-child(3) .circle{animation-delay:.8s}
+.socials li:nth-child(4) .circle{animation-delay:1.2s}
+.socials li:nth-child(5) .circle{animation-delay:1.6s}
+}
+/* tap feedback */
+.btn:active{transform:scale(.96)}
+.menu:active{transform:scale(.88)}
+.card:active{transform:translateY(-4px);border-color:var(--gold)}
+.card:active::before{transform:scaleX(1)}
+.socials a:active .circle{background:var(--gold);color:#17191e;transform:scale(.9) rotate(20deg);animation:none}
+nav a:active::after{transform:scaleX(1)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}

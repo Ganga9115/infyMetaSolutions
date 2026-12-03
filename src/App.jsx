@@ -5,7 +5,7 @@ import AuthPage from './AuthPage.jsx'
 import { company, services, steps, reasons } from './content.js'
 
 const links = [['about', 'About'], ['services', 'Services'], ['process', 'How We Work'], ['why', 'Why Us'], ['contact', 'Contact']]
-const waLink = (msg) => `https://wa.me/${company.whatsapp}?text=${encodeURIComponent(msg)}`
+const waLink = (msg) => `https://wa.me/${encodeURIComponent(company.whatsapp)}?text=${encodeURIComponent(msg)}`
 const hello = waLink(`Hello ${company.name}, I would like to know about your ad services.`)
 
 function useRoute() {
@@ -63,6 +63,25 @@ const Cards = ({ items, numbered }) => (
   </div>
 )
 
+// Links are only rendered if they are https links to the expected site (or tel:/mailto:).
+// Anything else, such as a typo or a javascript: link, is shown as "Coming soon" and is not clickable.
+const allowedHosts = {
+  WhatsApp: ['wa.me'],
+  Instagram: ['instagram.com', 'www.instagram.com'],
+  Facebook: ['facebook.com', 'www.facebook.com', 'm.facebook.com'],
+}
+function safeUrl(name, url) {
+  try {
+    const u = new URL(url)
+    const ok = allowedHosts[name]
+      ? u.protocol === 'https:' && allowedHosts[name].includes(u.hostname)
+      : u.protocol === 'tel:' || u.protocol === 'mailto:'
+    return ok ? u.href : ''
+  } catch {
+    return ''
+  }
+}
+
 const socials = [
   { name: 'WhatsApp', icon: FaWhatsapp, url: hello },
   { name: 'Instagram', icon: FaInstagram, url: company.instagram },
@@ -74,13 +93,14 @@ const socials = [
 function SocialIcons() {
   return (
     <ul className="socials">
-      {socials.map(({ name, icon: Icon, url }) => {
+      {socials.map(({ name, icon: Icon, url: rawUrl }) => {
+        const url = safeUrl(name, rawUrl || '')
         const inner = (<><span className="circle"><Icon aria-hidden="true" /></span><span>{name}</span></>)
-        const web = url.startsWith('http')
+        const web = url.startsWith('https:')
         return (
           <li key={name}>
             {url
-              ? <a href={url} target={web ? '_blank' : undefined} rel={web ? 'noopener noreferrer' : undefined}>{inner}</a>
+              ? <a href={url} target={web ? '_blank' : undefined} rel={web ? 'noopener noreferrer' : undefined} aria-label={web ? `${name} (opens in a new tab)` : name}>{inner}</a>
               : <span className="soon" title="Coming soon">{inner}<small>Coming soon</small></span>}
           </li>
         )

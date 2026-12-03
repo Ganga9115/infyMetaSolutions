@@ -179,3 +179,11 @@ html{-webkit-text-size-adjust:100%}
 .socials a:active .circle{background:var(--gold);color:#17191e;transform:scale(.9) rotate(20deg);animation:none}
 nav a:active::after{transform:scaleX(1)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* signup form extras and locked contact box */
+.glass label.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.85rem;line-height:1.45}
+.glass .check input{width:auto;margin-top:3px;flex:none}
+.lockbox{max-width:560px;margin:30px auto 0;padding:30px 22px;border:1.5px dashed var(--gold);border-radius:16px;background:#fff}
+.lockbox p{color:var(--muted);margin-bottom:6px}
+.lockbox .actions{justify-content:center}
+.lockicon{font-size:2rem;color:var(--goldtext);margin-bottom:10px}

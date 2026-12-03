@@ -1,4 +1,4 @@
-# INFY Meta Solutions website
+# INFY Digital Solutions website
 Edit services, contact details and social links in src/content.js (hero and About text are in src/App.jsx;
 page title and description are in index.html).
 

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { FaWhatsapp, FaInstagram, FaFacebookF, FaPhone, FaEnvelope } from 'react-icons/fa6'
+import { FaLock, FaWhatsapp, FaInstagram, FaFacebookF, FaPhone, FaEnvelope } from 'react-icons/fa6'
 import { useAuth } from './auth.js'
 import AuthPage from './AuthPage.jsx'
 import { company, services, steps, reasons } from './content.js'
@@ -19,17 +19,17 @@ function useRoute() {
   return route
 }
 
-function Header({ locked, user, onLogout, page }) {
+function Header({ user, onLogout, page }) {
   const [open, setOpen] = useState(false)
   return (
     <header className="header">
       <div className="wrap bar">
-        <a href="#/" className="logo" aria-label="INFY Meta Solution – home" onClick={() => { setOpen(false); scrollTo(0, 0) }}>
-          <img src="/logo.png" alt="INFY Meta Solution" width="640" height="125" />
+        <a href="#/" className="logo" aria-label="INFY Digital Solutions – home" onClick={() => { setOpen(false); scrollTo(0, 0) }}>
+          <img src="/logo.png" alt="INFY Digital Solutions" width="640" height="119" />
         </a>
-        {!locked && !page && <button className="menu" aria-expanded={open} aria-label="Toggle menu" onClick={() => setOpen(!open)}>{open ? '✕' : '☰'}</button>}
+        {!page && <button className="menu" aria-expanded={open} aria-label="Toggle menu" onClick={() => setOpen(!open)}>{open ? '✕' : '☰'}</button>}
         <nav className={open ? 'open' : ''}>
-          {!locked && !page && links.map(([id, label]) => <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>{label}</a>)}
+          {!page && links.map(([id, label]) => <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>{label}</a>)}
         </nav>
         {user
           ? <button type="button" className="btn auth" onClick={onLogout}>Logout</button>
@@ -128,14 +128,14 @@ export default function App() {
   const auth = useAuth()
   const route = useRoute()
   const page = route !== 'home' && !auth.user ? route : null
-  // Locked until signed in. The site stays open only while no Firebase keys are added.
-  const locked = auth.status !== 'off' && !auth.user
-  useReveal(!locked && !page)
+  // The site is public. Only the contact details wait for signup (they stay open while no Firebase keys are added).
+  const contactLocked = auth.status !== 'off' && !auth.user
+  useReveal(!page)
   useEffect(() => { if (auth.user && route !== 'home') location.hash = '#/' }, [auth.user, route])
   useEffect(() => { scrollTo(0, 0) }, [route])
   return (
     <>
-      <Header locked={locked} page={page} user={auth.user} onLogout={() => auth.api.logout()} />
+      <Header page={page} user={auth.user} onLogout={() => auth.api.logout()} />
       <main>
         {page ? <AuthPage mode={page} auth={auth} /> : (
           <>
@@ -145,15 +145,13 @@ export default function App() {
             <h1>Infinite Leads.<br /><span>Infinite Growth.</span></h1>
             <p className="lead">Facebook and Instagram ads for real estate, property and business lead generation.</p>
             <div className="actions">
-              <a className="btn primary" href={locked ? '#/login' : '#contact'}>Get Started</a>
+              <a className="btn primary" href={contactLocked ? '#/login' : '#contact'}>Get Started</a>
             </div>
           </div>
         </section>
 
-        {!locked && (
-          <>
         <Section id="about" label="About Us" title="Your digital growth partner">
-          <p className="intro">INFY Meta Solutions is a digital marketing business based in Redhills, Chennai, specialising in Facebook and Instagram advertising. We help real estate and other businesses reach potential customers and turn ad interest into enquiries.</p>
+          <p className="intro">INFY Digital Solutions is a digital marketing business based in Redhills, Chennai, specialising in Facebook and Instagram advertising. We help real estate and other businesses reach potential customers and turn ad interest into enquiries.</p>
         </Section>
 
         <Section id="services" label="Services" title="Turning ads into business" className="alt"><Cards items={services} /></Section>
@@ -161,12 +159,27 @@ export default function App() {
         <Section id="why" label="Why Us" title="Reach more. Grow faster." className="alt"><Cards items={reasons} numbered={false} /></Section>
 
         <Section id="contact" label="Contact" title="Let's talk about your leads">
-          <p className="intro">Tap an icon to connect with us.</p>
-          <SocialIcons />
-          <p className="location">{company.address}</p>
+          {contactLocked ? (
+            <div className="lockbox">
+              <FaLock className="lockicon" aria-hidden="true" />
+              {auth.status === 'loading' ? <p>Loading…</p> : (
+                <>
+                  <p>Sign up for free to view our WhatsApp, phone, email and social profiles.</p>
+                  <div className="actions">
+                    <a className="btn primary" href="#/signup">Sign Up</a>
+                    <a className="btn ghost" href="#/login">Login</a>
+                  </div>
+                </>
+              )}
+            </div>
+          ) : (
+            <>
+              <p className="intro">Tap an icon to connect with us.</p>
+              <SocialIcons />
+              <p className="location">{company.address}</p>
+            </>
+          )}
         </Section>
-          </>
-        )}
           </>
         )}
       </main>

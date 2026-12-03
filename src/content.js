@@ -1,12 +1,14 @@
 // Edit this file to update the website text and contact details.
 export const company = {
-  name: 'INFY Meta Solutions',
+  name: 'INFY Digital Solutions',
   tagline: 'Infinite Leads. Infinite Growth.',
   email: 'infymetasolution@gmail.com',
   phone: '9941399414',
   whatsapp: '919941399414', // country code + number
   address: 'Redhills, Chennai',
   instagram: 'https://www.instagram.com/infymetasolution/',
+  // Paste your Google Apps Script web app URL here to send new signups to your Google Sheet.
+  leadsUrl: '',
   facebook: 'https://www.facebook.com/profile.php?id=61597075591180',
 }
 
